@@ -19,8 +19,11 @@ jobs:
           docker run --rm \
             --memory=1536m \
             --cpus=1.5 \
+            --user "$(id -u):$(id -g)" \
             -v "${{ github.workspace }}:/app" \
             -w /app \
+            -e HOME=/tmp \
+            -e npm_config_cache=/tmp/.npm \
             -e NODE_OPTIONS=--max-old-space-size=1024 \
             -e VITE_API_BASE_URL="" \
             node:22-alpine \
