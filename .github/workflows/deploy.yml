@@ -17,8 +17,11 @@ jobs:
       - name: 🏗️ Compilar Frontend con Contenedor Efímero (Node 22)
         run: |
           docker run --rm \
+            --memory=1536m \
+            --cpus=1.5 \
             -v "${{ github.workspace }}:/app" \
             -w /app \
+            -e NODE_OPTIONS=--max-old-space-size=1024 \
             -e VITE_API_BASE_URL="" \
             node:22-alpine \
             sh -c "npm ci && npm run build"
